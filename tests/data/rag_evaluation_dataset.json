@@ -1,0 +1,86 @@
+[
+  {
+    "id": "direct_access_owner",
+    "type": "direct_factual",
+    "question": "Which team is responsible for access and login issues?",
+    "expected_sections": ["2"],
+    "expected_answer_contains": ["IT Support"]
+  },
+  {
+    "id": "open_issue_action",
+    "type": "procedural",
+    "question": "How should an Open issue be handled?",
+    "expected_sections": ["5"],
+    "expected_answer_contains": ["owner", "next action"]
+  },
+  {
+    "id": "critical_escalation",
+    "type": "procedural",
+    "question": "What is the Critical-priority escalation procedure?",
+    "expected_sections": ["3", "4"],
+    "expected_answer_contains": ["team lead", "operations manager", "incident owner"]
+  },
+  {
+    "id": "triage_recording",
+    "type": "direct_factual",
+    "question": "What should the owner record before routing an issue?",
+    "expected_sections": ["1"],
+    "expected_answer_contains": ["identifier", "report date", "team", "priority"]
+  },
+  {
+    "id": "data_pipeline_owner",
+    "type": "direct_factual",
+    "question": "Which team handles a data pipeline problem?",
+    "expected_sections": ["2"],
+    "expected_answer_contains": ["Data Operations"]
+  },
+  {
+    "id": "critical_priority_and_escalation",
+    "type": "multi_section",
+    "question": "How should Critical issues be prioritized and escalated?",
+    "expected_sections": ["3", "4"],
+    "expected_answer_contains": ["urgent", "team lead", "operations manager"]
+  },
+  {
+    "id": "reporting_calculation_rules",
+    "type": "multi_section",
+    "question": "What does the SOP say about report counts and average resolution time?",
+    "expected_sections": ["6"],
+    "expected_answer_contains": ["unique issue identifier", "completed issues", "valid numeric"]
+  },
+  {
+    "id": "absent_phone_number",
+    "type": "unavailable_detail_documented",
+    "question": "Is a 24/7 support telephone number specified?",
+    "expected_sections": ["6"],
+    "expected_answer_contains": ["not provided", "demonstration document"]
+  },
+  {
+    "id": "absent_response_commitment",
+    "type": "unavailable_detail_documented",
+    "question": "What exact response-time commitment is promised for Critical issues?",
+    "expected_sections": ["4"],
+    "expected_answer_contains": ["not specified", "demo SOP"]
+  },
+  {
+    "id": "ambiguous_procedure",
+    "type": "ambiguous",
+    "question": "What is the procedure?",
+    "expected_sections": [],
+    "expected_answer_contains": ["clarify", "specific"]
+  },
+  {
+    "id": "unrelated_weather",
+    "type": "unrelated",
+    "question": "What is the weather in Toronto?",
+    "expected_sections": [],
+    "expected_answer_contains": ["operational issue data", "SOP procedures"]
+  },
+  {
+    "id": "unclear_issue_owner",
+    "type": "procedural",
+    "question": "What should happen if issue ownership is unclear?",
+    "expected_sections": ["2"],
+    "expected_answer_contains": ["initial triage owner", "operations lead"]
+  }
+]

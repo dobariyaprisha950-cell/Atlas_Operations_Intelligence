@@ -1,0 +1,15 @@
+pandas>=2.2,<3
+gradio>=5.20,<6
+langchain-core>=0.3,<1
+langchain-community>=0.3,<1
+langchain-google-genai>=2,<3
+langchain-huggingface>=0.1,<2
+langchain-text-splitters>=0.3,<2
+sentence-transformers>=3.4,<6
+faiss-cpu>=1.9,<2
+pypdf>=5,<7
+python-dotenv>=1,<2
+openpyxl>=3.1,<4
+xlrd>=2,<3
+requests>=2.32,<3
+pytest>=8.3,<9

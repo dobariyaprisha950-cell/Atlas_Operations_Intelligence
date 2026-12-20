@@ -1,0 +1,85 @@
+issue_id,reported_at,region,team,issue_category,priority,status,resolution_time_hours,issue_description
+OPS-1011,2026-08-02,North,Logistics,Connectivity,High,Resolved,22.23,Fictional training record 11; no real employee or customer data.
+OPS-1080,2026-08-02,West,IT Support,Other,Critical,Closed,22.23,Fictional training record 80; no real employee or customer data.
+OPS-1047,2026-08-03,West,Finance Systems,Other,High,Open,,Fictional training record 47; no real employee or customer data.
+OPS-1051,2026-08-03,East,IT Support,Software Error,High,Closed,22.23,Fictional training record 51; no real employee or customer data.
+OPS-1082,2026-08-03,North,IT Support,Connectivity,Medium,In Progress,,Fictional training record 82; no real employee or customer data.
+OPS-1001,2026-08-05,West,Finance Systems,Data Quality,Low,Resolved,22.23,Fictional training record 1; no real employee or customer data.
+OPS-1008,2026-08-10,North,IT Support,Access & Login,Critical,Open,,Fictional training record 8; no real employee or customer data.
+OPS-1053,2026-08-10,South,Logistics,Other,Low,Resolved,22.23,Fictional training record 53; no real employee or customer data.
+OPS-1061,2026-08-11,West,Platform Engineering,Access & Login,Low,Resolved,22.23,Fictional training record 61; no real employee or customer data.
+OPS-1012,2026-08-12,North,Data Operations,Access & Login,Critical,Resolved,22.23,Fictional training record 12; no real employee or customer data.
+OPS-1050,2026-08-13,West,IT Support,Access & Login,Medium,Resolved,22.23,Fictional training record 50; no real employee or customer data.
+OPS-1013,2026-08-15,East,Platform Engineering,Access & Login,Low,Resolved,22.23,Fictional training record 13; no real employee or customer data.
+OPS-1022,2026-08-16,North,Logistics,Data Quality,Medium,Resolved,22.23,Fictional training record 22; no real employee or customer data.
+OPS-1084,2026-08-17,South,IT Support,Connectivity,Critical,In Progress,,Fictional training record 84; no real employee or customer data.
+OPS-1020,2026-08-19,North,IT Support,Equipment Issue,Critical,Resolved,22.23,Fictional training record 20; no real employee or customer data.
+OPS-1062,2026-08-21,West,Finance Systems,Access & Login,Medium,Resolved,22.23,Fictional training record 62; no real employee or customer data.
+OPS-1018,2026-08-23,West,Data Operations,Connectivity,Medium,Resolved,22.23,Fictional training record 18; no real employee or customer data.
+OPS-1023,2026-08-23,North,IT Support,Access & Login,High,Resolved,22.23,Fictional training record 23; no real employee or customer data.
+OPS-1083,2026-08-25,West,Data Operations,Connectivity,High,Resolved,22.23,Fictional training record 83; no real employee or customer data.
+OPS-1055,2026-08-26,North,Platform Engineering,Software Error,High,Resolved,22.23,Fictional training record 55; no real employee or customer data.
+OPS-1039,2026-08-27,South,Platform Engineering,Access & Login,High,Resolved,22.23,Fictional training record 39; no real employee or customer data.
+OPS-1014,2026-08-29,South,IT Support,Access & Login,Medium,Resolved,22.23,Fictional training record 14; no real employee or customer data.
+OPS-1015,2026-08-30,North,Platform Engineering,Equipment Issue,High,Resolved,22.23,Fictional training record 15; no real employee or customer data.
+OPS-1068,2026-08-31,West,Data Operations,Equipment Issue,Critical,Resolved,22.23,Fictional training record 68; no real employee or customer data.
+OPS-1075,2026-08-31,North,IT Support,Access & Login,High,Resolved,22.23,Fictional training record 75; no real employee or customer data.
+OPS-1021,2026-09-02,North,IT Support,Equipment Issue,Low,Resolved,22.23,Fictional training record 21; no real employee or customer data.
+OPS-1024,2026-09-03,North,Platform Engineering,Other,Critical,Resolved,22.23,Fictional training record 24; no real employee or customer data.
+OPS-1009,2026-09-05,East,Data Operations,Connectivity,Low,Resolved,22.23,Fictional training record 9; no real employee or customer data.
+OPS-1067,2026-09-05,West,Logistics,Access & Login,High,Open,,Fictional training record 67; no real employee or customer data.
+OPS-1078,2026-09-05,East,Logistics,Other,Medium,Closed,22.23,Fictional training record 78; no real employee or customer data.
+OPS-1031,2026-09-06,South,Data Operations,Data Quality,High,Resolved,22.23,Fictional training record 31; no real employee or customer data.
+OPS-1028,2026-09-08,East,Platform Engineering,Equipment Issue,Critical,In Progress,,Fictional training record 28; no real employee or customer data.
+OPS-1042,2026-09-09,East,Data Operations,Access & Login,Medium,Resolved,22.23,Fictional training record 42; no real employee or customer data.
+OPS-1057,2026-09-09,West,Finance Systems,Connectivity,Low,Closed,22.23,Fictional training record 57; no real employee or customer data.
+OPS-1035,2026-09-13,East,IT Support,Software Error,High,Closed,22.23,Fictional training record 35; no real employee or customer data.
+OPS-1043,2026-09-14,East,Logistics,Equipment Issue,High,Resolved,22.23,Fictional training record 43; no real employee or customer data.
+OPS-1073,2026-09-15,East,IT Support,Other,Low,Closed,22.23,Fictional training record 73; no real employee or customer data.
+OPS-1046,2026-09-16,North,Finance Systems,Access & Login,Medium,Resolved,22.23,Fictional training record 46; no real employee or customer data.
+OPS-1017,2026-09-18,South,Data Operations,Connectivity,Low,Resolved,22.23,Fictional training record 17; no real employee or customer data.
+OPS-1036,2026-09-19,North,Platform Engineering,Software Error,Critical,Resolved,22.23,Fictional training record 36; no real employee or customer data.
+OPS-1045,2026-09-19,East,IT Support,Software Error,Low,Resolved,22.23,Fictional training record 45; no real employee or customer data.
+OPS-1079,2026-09-19,South,Data Operations,Connectivity,High,Resolved,22.23,Fictional training record 79; no real employee or customer data.
+OPS-1074,2026-09-20,North,Finance Systems,Equipment Issue,Medium,Resolved,22.23,Fictional training record 74; no real employee or customer data.
+OPS-1003,2026-09-21,North,Data Operations,Software Error,High,In Progress,,Fictional training record 3; no real employee or customer data.
+OPS-1019,2026-09-21,East,Platform Engineering,Software Error,High,Resolved,22.23,Fictional training record 19; no real employee or customer data.
+OPS-1069,2026-09-22,North,Logistics,Access & Login,Low,Resolved,22.23,Fictional training record 69; no real employee or customer data.
+OPS-1030,2026-09-23,East,Finance Systems,Access & Login,Medium,Resolved,22.23,Fictional training record 30; no real employee or customer data.
+OPS-1040,2026-09-23,South,Logistics,Equipment Issue,Critical,Resolved,22.23,Fictional training record 40; no real employee or customer data.
+OPS-1048,2026-09-24,North,Logistics,Data Quality,Critical,Resolved,22.23,Fictional training record 48; no real employee or customer data.
+OPS-1058,2026-09-24,North,IT Support,Data Quality,Medium,Resolved,22.23,Fictional training record 58; no real employee or customer data.
+OPS-1066,2026-09-25,North,IT Support,Access & Login,Medium,Resolved,22.23,Fictional training record 66; no real employee or customer data.
+OPS-1005,2026-09-26,West,Finance Systems,Data Quality,Low,Resolved,22.23,Fictional training record 5; no real employee or customer data.
+OPS-1071,2026-09-26,West,IT Support,Data Quality,High,Resolved,22.23,Fictional training record 71; no real employee or customer data.
+OPS-1038,2026-09-28,South,Data Operations,Software Error,Medium,Closed,22.23,Fictional training record 38; no real employee or customer data.
+OPS-1004,2026-09-30,South,Data Operations,Access & Login,Critical,Resolved,22.23,Fictional training record 4; no real employee or customer data.
+OPS-1007,2026-10-01,South,IT Support,Other,High,Resolved,22.23,Fictional training record 7; no real employee or customer data.
+OPS-1052,2026-10-01,East,Platform Engineering,Access & Login,Critical,Resolved,22.23,Fictional training record 52; no real employee or customer data.
+OPS-1059,2026-10-01,North,Data Operations,Equipment Issue,High,Resolved,22.23,Fictional training record 59; no real employee or customer data.
+OPS-1027,2026-10-02,North,IT Support,Data Quality,High,Resolved,22.23,Fictional training record 27; no real employee or customer data.
+OPS-1054,2026-10-03,South,IT Support,Other,Medium,Closed,22.23,Fictional training record 54; no real employee or customer data.
+OPS-1081,2026-10-03,East,IT Support,Connectivity,Low,Closed,22.23,Fictional training record 81; no real employee or customer data.
+OPS-1034,2026-10-04,North,Platform Engineering,Equipment Issue,Medium,Resolved,22.23,Fictional training record 34; no real employee or customer data.
+OPS-1029,2026-10-05,West,IT Support,Connectivity,Low,In Progress,,Fictional training record 29; no real employee or customer data.
+OPS-1072,2026-10-06,South,Platform Engineering,Access & Login,Critical,Open,,Fictional training record 72; no real employee or customer data.
+OPS-1041,2026-10-07,South,Platform Engineering,Data Quality,Low,Resolved,22.23,Fictional training record 41; no real employee or customer data.
+OPS-1056,2026-10-08,West,Data Operations,Data Quality,Critical,Resolved,22.23,Fictional training record 56; no real employee or customer data.
+OPS-1065,2026-10-08,West,IT Support,Equipment Issue,Low,Resolved,22.23,Fictional training record 65; no real employee or customer data.
+OPS-1076,2026-10-08,North,Platform Engineering,Equipment Issue,Critical,Resolved,22.23,Fictional training record 76; no real employee or customer data.
+OPS-1010,2026-10-10,West,Platform Engineering,Equipment Issue,Medium,Open,,Fictional training record 10; no real employee or customer data.
+OPS-1060,2026-10-10,North,IT Support,Data Quality,Critical,In Progress,,Fictional training record 60; no real employee or customer data.
+OPS-1002,2026-10-11,East,Logistics,Software Error,Medium,Resolved,22.23,Fictional training record 2; no real employee or customer data.
+OPS-1049,2026-10-11,East,IT Support,Access & Login,Low,Resolved,22.23,Fictional training record 49; no real employee or customer data.
+OPS-1037,2026-10-12,East,IT Support,Connectivity,Low,In Progress,,Fictional training record 37; no real employee or customer data.
+OPS-1064,2026-10-12,East,Platform Engineering,Software Error,Critical,Resolved,22.23,Fictional training record 64; no real employee or customer data.
+OPS-1077,2026-10-13,North,Logistics,Access & Login,Low,Resolved,22.23,Fictional training record 77; no real employee or customer data.
+OPS-1032,2026-10-14,West,Platform Engineering,Software Error,Critical,Resolved,22.23,Fictional training record 32; no real employee or customer data.
+OPS-1044,2026-10-15,South,Finance Systems,Access & Login,Critical,Resolved,22.23,Fictional training record 44; no real employee or customer data.
+OPS-1016,2026-10-19,West,Logistics,Data Quality,Critical,Resolved,22.23,Fictional training record 16; no real employee or customer data.
+OPS-1025,2026-10-19,North,Data Operations,Access & Login,Low,Resolved,22.23,Fictional training record 25; no real employee or customer data.
+OPS-1070,2026-10-20,East,Platform Engineering,Other,Medium,Closed,22.23,Fictional training record 70; no real employee or customer data.
+OPS-1033,2026-10-24,South,IT Support,Connectivity,Low,Resolved,22.23,Fictional training record 33; no real employee or customer data.
+OPS-1006,2026-10-25,South,Logistics,Access & Login,Medium,Resolved,22.23,Fictional training record 6; no real employee or customer data.
+OPS-1026,2026-10-30,North,IT Support,Equipment Issue,Medium,Closed,22.23,Fictional training record 26; no real employee or customer data.
+OPS-1063,2026-10-31,South,Finance Systems,Equipment Issue,High,Closed,22.23,Fictional training record 63; no real employee or customer data.

@@ -1,0 +1,130 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3598 >>
+stream
+BT
+/F1 9 Tf
+45 750 Td
+13 TL
+(Atlas Operations SOP - Synthetic Training Example - Page 1) Tj
+T*
+(ATLAS OPERATIONS SOP - SYNTHETIC TRAINING EXAMPLE) Tj
+T*
+(Northstar Systems fictional case study. This sample is for software demonstration only.) Tj
+T*
+(It is not an approved real-company policy. Follow your organization?s current policy.) Tj
+T*
+(1. RECORD AND TRIAGE) Tj
+T*
+(Record the issue identifier, report date, region, assigned team, category, priority,) Tj
+T*
+(status, description, and resolution duration when completed. Do not enter zero for a) Tj
+T*
+(resolution duration that is unknown or does not apply to an unresolved issue.) Tj
+T*
+(Confirm the issue description and affected service before routing.) Tj
+T*
+(2. TEAM RESPONSIBILITIES AND ROUTING) Tj
+T*
+(Access and login issues: route to IT Support.) Tj
+T*
+(Endpoint and equipment faults: route to IT Support for initial diagnosis.) Tj
+T*
+(Platform availability and service disruptions: route to Platform Engineering.) Tj
+T*
+(Data quality, missing records, and pipeline issues: route to Data Operations.) Tj
+T*
+(Shipment, warehouse, and logistics-tool issues: route to Logistics.) Tj
+T*
+(Finance application and reporting-access issues: route to Finance Systems.) Tj
+T*
+(If the category does not clearly identify an owner, assign an initial triage owner) Tj
+T*
+(and ask the operations lead to confirm ownership. Record the decision in the issue.) Tj
+T*
+(3. PRIORITY GUIDANCE) Tj
+T*
+(Low: limited impact with a practical workaround. Handle in the normal queue.) Tj
+T*
+(Medium: material team impact or degraded service. Assign an owner and monitor progress.) Tj
+T*
+(High: broad service impact or an important workflow is blocked. Notify the team lead) Tj
+T*
+(and coordinate a timely response under the current local incident procedure.) Tj
+T*
+(Critical: widespread or severe business disruption, a security-sensitive incident,) Tj
+T*
+(or no viable workaround for a business-critical service. Treat as urgent.) Tj
+T*
+(4. CRITICAL ISSUE ESCALATION) Tj
+T*
+(Immediately notify the responsible team lead and the operations manager using the) Tj
+T*
+(organization?s currently approved incident communication channel.) Tj
+T*
+(Record the impact, affected service, start time, known scope, current owner, and) Tj
+T*
+(actions.) Tj
+T*
+(Keep one accountable incident owner. Coordinate technical responders through that owner.) Tj
+T*
+(Provide updates through the approved channel and document important decisions.) Tj
+T*
+(Do not guess contact details or publish sensitive incident information in this report.) Tj
+T*
+(Use current security or emergency procedures for safety or security incidents.) Tj
+T*
+(Escalation contacts and response-time commitments are not specified in this demo SOP.) Tj
+T*
+(5. UNRESOLVED ISSUES) Tj
+T*
+(Keep Open issues assigned to an owner with a clear next action.) Tj
+T*
+(For In Progress issues, record the latest action, blocker, and next review point.) Tj
+T*
+(Escalate blocked High or Critical items to the responsible lead under local procedures.) Tj
+T*
+(Do not mark an issue Resolved until the owner has recorded the resolution.) Tj
+T*
+(6. REPORTING DEFINITIONS) Tj
+T*
+(Open and In Progress issues are unresolved.) Tj
+T*
+(Resolved and Closed issues are completed for resolution-time calculations.) Tj
+T*
+(Calculate average resolution time only from completed issues with a valid numeric value.) Tj
+T*
+(Count issues by unique issue identifier. Do not count duplicate identifiers twice.) Tj
+T*
+(The 24/7 support phone number is not provided in this demonstration document.) Tj
+T*
+(END OF SYNTHETIC TRAINING EXAMPLE) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000003891 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3961
+%%EOF
