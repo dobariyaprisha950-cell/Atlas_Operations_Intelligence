@@ -1,104 +1,284 @@
 # Atlas Operations Intelligence Assistant
 
-Internal operations analytics and reporting application for Northstar Systems. It provides Pandas-based issue data validation and analysis, document-grounded SOP Q&A using Gemini + LangChain + local HuggingFace embeddings + FAISS, HTML reporting, and n8n webhook email automation.
+An AI-powered Operations Intelligence application that combines Retrieval-Augmented Generation (RAG), structured data analysis using Pandas, and automated HTML report delivery through n8n.
 
-## Requirements
+## Project Overview
 
-- Python 3.11 (recommended)
-- A Google Gemini API key for AI answers
-- An active n8n webhook and SMTP credentials configured in n8n for email delivery
+Atlas Operations Intelligence Assistant helps users analyze operational data, retrieve information from Standard Operating Procedure (SOP) documents, generate performance reports, and deliver reports through automated email workflows.
 
-## Install and run (Windows PowerShell)
+## Project Objectives
 
-```powershell
-cd C:\Users\DELL\Documents\Codex\Atlas_Operations_Intelligence
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-Copy-Item .env.example .env
-notepad .env
-python app.py
-```
+- Analyze operational datasets using Pandas.
+- Answer questions using uploaded PDF and TXT documents.
+- Implement RAG-based document retrieval.
+- Generate accurate, document-grounded AI responses.
+- Calculate important operational business metrics.
+- Generate structured HTML performance reports.
+- Automate report delivery using n8n webhooks and email integration.
 
-Set `GEMINI_API_KEY` (preferred) or `GOOGLE_API_KEY` (legacy fallback) and `N8N_WEBHOOK_URL` in `.env`. If both Gemini variables are non-empty, `GEMINI_API_KEY` takes precedence. Gemini uses `gemini-3.5-flash-lite` through the shared LangChain client. Never commit `.env`. The first local embedding use may download model files.
-
-For the assignment's DeepSeek option, set `ATLAS_LLM_PROVIDER=deepseek` and supply your own `DEEPSEEK_API_KEY` in `.env`. The default is `gemini`. The DeepSeek adapter uses LangChain prompts and the official `deepseek-flash` chat completions endpoint. Changing providers sends subsequent AI prompts to the selected provider. Live access requires a valid key and outbound connectivity.
-
-## Use
-
-Upload a CSV/XLSX/XLS file with required columns: `issue_id`, `reported_at`, `region`, `team`, `issue_category`, `priority`, `status`, `resolution_time_hours`, `issue_description`. Allowed statuses are Open, In Progress, Resolved, Closed; priorities are Low, Medium, High, Critical. Duplicate IDs and malformed rows are excluded and shown in validation results. Blank resolution times remain blank. Average time includes only completed issues with numeric values.
-
-Upload PDF/TXT SOP files in the assistant tab. Responses are based on retrieved SOP excerpts. The latest uploaded SOP is saved under `vector_store/` and restored when the app opens. Each upload replaces the active index, while earlier saved indexes remain on disk. This is a local shared workspace. Generate reports from validated rows, then submit the report to n8n. The expected webhook JSON is `recipient`, `report_title`, and complete `html_report`. Configure an n8n workflow as Webhook → IF validation → Send Email → Respond to Webhook; keep SMTP secrets in n8n credentials and only confirm delivery if the workflow reports it.
-
-The **Send Report via Email** action generates the current report and submits it to n8n in the same click. Set `N8N_WEBHOOK_URL=http://localhost:5678/webhook/atlas-report` in the project `.env` for the local workflow. The project `.env` value is the centralized source and takes precedence over a process/Windows variable; it is reread for each request. If the project value is missing, the process environment may supply a deployment value; there is no Test URL fallback, and any URL using `/webhook-test/` is rejected with a configuration error. The `.env.example` file contains the same local Production URL. In n8n, activate the workflow, set the Webhook node method to POST and Respond to **Using Respond to Webhook Node**. Validate `recipient` and non-empty `html_report`; only return `{"success":true,"email_delivered":true}` after the email node succeeds. Return an error status and `{"success":false,"message":"..."}` for validation or delivery failures. SMTP credentials stay in n8n Credentials. No workflow export was supplied, so activation, path registration, Respond node settings, and SMTP credentials cannot be verified from this repository.
-
-The assistant routes procedural/SOP questions to FAISS retrieval plus the selected model provider. Other operations questions send only Pandas-computed counts, groupings, and resolution statistics to that provider for an explanation; metrics themselves are computed by Pandas. Report findings and follow-up suggestions are derived deterministically from the current validated dataset.
-
-## Architecture and validation
-
-- `app.py` defines the Gradio tabs, upload callbacks, dashboard views, report preview/download, AI assistant, and email action.
-- `backend.py` handles issue ingestion/validation, Pandas analytics, SOP extraction/chunking/embeddings/FAISS retrieval, Gemini/DeepSeek prompts, HTML reports, and the n8n POST request.
-- Required text columns are trimmed before validation; empty, whitespace-only, duplicate IDs, malformed dates/statuses/priorities, negative/non-numeric/infinite resolution values are rejected. Blank resolution times are allowed and excluded from completed-time averages.
-- Uploaded issue data is summarized in the dashboard and the Data Workspace preview shows up to ten valid rows.
-- SOP indexes are split at numbered section boundaries, then recursively split within each section. Chunks retain source, section, PDF page and chunk metadata. Retrieval uses a squared-L2 relevance gate and MMR to return two concise, diverse excerpts. Answers include source section/page labels and are instructed to abstain when excerpts do not support a response.
-- SOP indexes are built per uploaded document and saved locally. The sentence-transformer model may be loaded from the local HuggingFace cache or downloaded on first use. The latest index is shared by newly opened sessions and is migrated when the saved format changes.
-- The default squared-L2 gate (1.35) was evaluated only against the included synthetic SOP. Check it against a representative evaluation set before using substantially different documents or embedding models.
-- Current n8n endpoint configuration is `N8N_WEBHOOK_URL=http://localhost:5678/webhook/atlas-report`. Atlas rejects `/webhook-test/` paths. The repository does not include an n8n workflow export; workflow activation and email-node settings must be verified in n8n itself.
-
-## Tests
-
-Run the offline suite with:
-
-```powershell
-python -m unittest discover -s tests -p "test_*.py" -v
-```
-
-Run the local retrieval baseline-versus-current evaluation with a cached embedding model:
-
-```powershell
-$env:HF_HUB_OFFLINE = "1"
-$env:TRANSFORMERS_OFFLINE = "1"
-python rag_evaluation.py
-```
-
-The 12-question gold dataset is in `tests/data/rag_evaluation_dataset.json`. Retrieval metrics score expected SOP sections; they do not measure generated-answer accuracy. Live answer faithfulness still requires testing with an available, configured LLM.
-
-The tests use temporary fixtures and mocked external calls. They do not send email or call Gemini/n8n. `pytest` is listed in `requirements.txt`; the audit environment could not install it because outbound package access is blocked. If pytest is installed, `python -m pytest -v` is also available.
-
-The example issue CSV and included SOP are explicitly synthetic demonstration content. Do not interpret them as Northstar operational data or official policies.
-
-The expanded sample CSV contains 84 fictional rows to exercise the assignment metrics: statuses 5 Open, 7 In Progress, 60 Resolved and 12 Closed; monthly counts 25, 30 and 29; regions 19 East, 28 North, 18 South and 19 West. Completed records use a synthetic 22.23-hour resolution value. The PDF describes demo handling guidance and explicitly says it is not approved company policy.
-
-The DeepSeek setting is implemented against the documented `/chat/completions` API and `deepseek-flash` model. The optional DeepSeek adapter is covered by mocked request tests. Live DeepSeek service access has not been tested in this environment.
-
-## Project structure
+## Project Structure
 
 ```text
 Atlas_Operations_Intelligence/
+│
 ├── app.py
 ├── backend.py
+├── rag_evaluation.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 ├── README.md
+├── FINAL_COMPLETION_REPORT.md
+├── RAG_AI_ASSISTANT_AUDIT.md
+│
 ├── sample_data/
 │   ├── operations_issues.csv
 │   └── operations_sop.pdf
-└── screenshots/
-    ├── 01_overview_dashboard.png
-    ├── 02_data_workspace.png
-    ├── 03_analytics.png
-    ├── 04_ai_assistant.png
-    ├── 05_sop_upload_and_rag.png
-    ├── 06_reports.png
-    ├── 07_email_interface.png
-    ├── 08_validation_errors.png
-    └── 09_responsive_ui.png
+│
+├── screenshots/
+│   ├── 01_app_interface.png
+│   ├── 02_rag_answer.png
+│   ├── 03_data_analysis.png
+│   ├── 04_html_report.png
+│   ├── 05_n8n_workflow.png
+│   ├── 06_n8n_execution.png
+│   ├── 07_email_received.png
+│   └── 08_error_handling.png
+│
+└── tests/
+    ├── data/
+    │   └── rag_evaluation_dataset.json
+    ├── test_dashboard_ui.py
+    ├── test_data_processing.py
+    ├── test_deepseek_adapter.py
+    ├── test_gemini_workflow.py
+    ├── test_integrations.py
+    ├── test_rag_audit.py
+    ├── test_rag_evaluation_dataset.py
+    └── test_sop_persistence.py
 ```
 
-Screenshots are only evidence when captured from the running application. Gemini and email screenshots must not imply live success unless those services have been verified.
+## Technologies Used
 
-## Security and limitations
+- Python
+- Gradio
+- Pandas
+- LangChain
+- Retrieval-Augmented Generation (RAG)
+- FAISS / Vector Search
+- Gemini API
+- DeepSeek API
+- n8n
+- HTML
+- SMTP / Email Integration
 
-Uploaded issue data is session scoped. The latest SOP index persists locally. Gemini or DeepSeek and n8n require external credentials/network access. Avoid sending sensitive data to external services unless approved. The included demo files do not document real policies.
+## Key Features
+
+### 1. Operations Data Analysis
+- Upload CSV and Excel datasets.
+- Calculate operational performance metrics.
+- Perform trend and comparative analysis.
+- Generate meaningful business findings.
+
+### 2. RAG-Based AI Assistant
+- Upload PDF and TXT documents.
+- Extract and chunk document content.
+- Generate embeddings and store vectors.
+- Retrieve relevant document context.
+- Generate document-grounded answers.
+- Handle questions when information is unavailable.
+
+### 3. HTML Performance Report
+- Generate structured HTML reports.
+- Include reporting periods and business metrics.
+- Display important operational findings.
+- Prepare reports for email delivery.
+
+### 4. n8n Email Automation
+- Send report details through an HTTP POST webhook.
+- Validate incoming requests.
+- Process valid email requests.
+- Deliver formatted HTML reports.
+- Handle invalid requests and failures.
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/dobariyaprisha950-cell/Atlas_Operations_Intelligence.git
+cd Atlas_Operations_Intelligence
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file using `.env.example` as the template.
+
+Configure the required API keys and webhook URL.
+
+Never commit actual API keys, passwords, or tokens to GitHub.
+
+### 5. Run the Application
+
+```bash
+python app.py
+```
+
+Open the local Gradio URL displayed in the terminal.
+
+## Sample Input Files
+
+The repository includes:
+
+- `sample_data/operations_issues.csv` – Sample operational dataset.
+- `sample_data/operations_sop.pdf` – Reference SOP document.
+
+These files can be used to test data analysis and document-based question answering.
+
+## Example Questions
+
+1. What is the total number of operational issues?
+2. Which region has the highest number of issues?
+3. What are the monthly operational trends?
+4. What does the SOP document specify about issue escalation?
+5. What is the recommended procedure for unresolved operational issues?
+
+## n8n Workflow Configuration
+
+The n8n workflow handles automated report delivery.
+
+Expected workflow structure:
+
+```text
+Webhook
+   |
+   v
+IF / ELSE Validation
+   |
+   ├── Valid Request
+   │       |
+   │       v
+   │   Send Email
+   │
+   └── Invalid Request
+           |
+           v
+       Error Response
+```
+
+Configure the webhook URL in the application's `.env` file.
+
+The workflow validates the recipient email and report content before sending the HTML report.
+
+Refer to the screenshots folder for workflow and execution evidence.
+
+## Project Screenshots
+
+### 1. Application Interface
+
+![Application Interface](screenshots/01_app_interface.png)
+
+### 2. RAG Question Answering
+
+![RAG Answer](screenshots/02_rag_answer.png)
+
+### 3. Operations Data Analysis
+
+![Data Analysis](screenshots/03_data_analysis.png)
+
+### 4. HTML Performance Report
+
+![HTML Report](screenshots/04_html_report.png)
+
+### 5. n8n Workflow
+
+![n8n Workflow](screenshots/05_n8n_workflow.png)
+
+### 6. n8n Workflow Execution
+
+![n8n Execution](screenshots/06_n8n_execution.png)
+
+### 7. Email Received
+
+![Email Received](screenshots/07_email_received.png)
+
+### 8. Error Handling
+
+![Error Handling](screenshots/08_error_handling.png)
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+pytest -v
+```
+
+The project includes tests for:
+
+- Dashboard functionality.
+- Data processing.
+- Gemini and DeepSeek integrations.
+- RAG evaluation.
+- SOP persistence.
+- Integration and error handling.
+
+Live API and email functionality should also be verified with valid service credentials.
+
+## Configuration and Security
+
+- API keys are configured through environment variables.
+- `.env` is excluded from Git tracking.
+- `.env.example` contains configuration placeholders.
+- Sensitive credentials must not be included in screenshots, videos, or public repository files.
+
+## Known Limitations
+
+- AI response quality depends on document quality and retrieval relevance.
+- External AI services require valid API credentials and network connectivity.
+- Email delivery depends on correct n8n and SMTP configuration.
+- Results depend on the quality and completeness of uploaded datasets.
+
+## 15-Minute Video Explanation
+
+**Video Link:** [Watch Project Explanation](YOUR_VIDEO_LINK_HERE)
+
+The video will demonstrate:
+
+- Business problem and project objectives.
+- Application architecture.
+- RAG implementation and document question answering.
+- Pandas-based operational metrics.
+- Additional data analysis.
+- HTML report generation.
+- n8n workflow and email delivery.
+- Testing, error handling, and security.
+- Project limitations and future improvements.
+
+## GitHub Repository
+
+[Atlas Operations Intelligence Assistant](https://github.com/dobariyaprisha950-cell/Atlas_Operations_Intelligence)
+
+## Final Deliverable
+
+The GitHub repository contains the project source code, sample data, dependencies, configuration template, documentation, screenshots, tests, and the project explanation video link.
+
+**Project:** Atlas Operations Intelligence Assistant
